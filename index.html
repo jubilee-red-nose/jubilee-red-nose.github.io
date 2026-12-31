@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jubilee Red Nose | Clown & Magic Show, Miri Sarawak</title>
+<meta name="description" content="Clown Jubi: kids birthday party clown and magic show in Miri and Bintulu, Sarawak. WhatsApp 011-3951 4711.">
+<meta property="og:title" content="Jubilee Red Nose | Clown Jubi, Miri">
+<meta property="og:description" content="Clown, magic, games and balloons for your child's party.">
+<style>
+:root{--red:#e52329;--yellow:#ffca28;--ink:#3b1d24;--cream:#fff8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{background:var(--yellow);padding-bottom:36px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 0;font-weight:800}
+.lang button{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:20px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.lang button.on{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.hero img{width:100%;max-width:320px;justify-self:center}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.2;margin-bottom:12px}
+h2{font-size:1.6rem;margin:44px 0 16px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:30px;padding:13px 26px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px}
+.price{font-size:1.9rem;font-weight:800;color:var(--red)}
+.note{margin-top:14px;background:#fff;border:2px dashed var(--red);border-radius:12px;padding:12px 16px}
+ol{padding-left:22px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:700;font-size:.9rem}
+input,select{width:100%;margin-top:4px;padding:10px;border:2px solid var(--ink);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+details{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+.links a{display:block;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+footer{margin-top:48px;background:var(--ink);color:#fff;text-align:center;padding:24px 20px 90px;font-size:.9rem}
+.float{position:fixed;right:16px;bottom:16px;margin:0;background:#1faa54;box-shadow:0 4px 14px #0004}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{max-width:230px;order:-1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><span>🔴 Jubilee Red Nose</span><span class="lang"><button data-l="en">EN</button> <button data-l="zh">中文</button> <button data-l="ms">BM</button></span></nav>
+<div class="hero">
+<div>
+<h1 data-t="h1"></h1>
+<p data-t="intro"></p>
+<a class="btn" href="#book" data-t="cta"></a>
+</div>
+<img src="jubi.png" alt="Clown Jubi holding a balloon dog">
+</div>
+</div></header>
+
+<main class="wrap">
+<h2 data-t="showH"></h2><div class="grid" id="shows"></div>
+<h2 data-t="priceH"></h2><div class="grid" id="prices"></div>
+<p class="note" data-t="early"></p>
+<p class="note" data-t="addons"></p>
+
+<h2 data-t="bookH" id="book"></h2>
+<ol id="steps"></ol>
+<h2 data-t="formH"></h2>
+<form id="f">
+<label><span data-t="fName"></span><input name="child" required></label>
+<label><span data-t="fDate"></span><input name="date" type="date" required></label>
+<label><span data-t="fTime"></span><input name="time" type="time" required></label>
+<label><span data-t="fArea"></span><input name="area" required></label>
+<label><span data-t="fKids"></span><input name="kids" type="number" min="1" required></label>
+<label><span data-t="fAge"></span><input name="age" required></label>
+<label><span data-t="fPack"></span><select name="pack"><option>Miri 1h (RM500)</option><option>Miri 2h (RM700)</option><option>Bintulu 2h (RM1000 + RM300)</option></select></label>
+<div><button class="btn" data-t="send"></button></div>
+</form>
+<p data-t="privacy" style="font-size:.85rem;margin-top:8px"></p>
+
+<h2 data-t="faqH"></h2><div id="faq"></div>
+
+<h2 data-t="linkH"></h2>
+<div class="grid links">
+<a href="https://wa.me/601139514711" target="_blank" rel="noopener">💬 WhatsApp<br>011-3951 4711</a>
+<a href="https://www.facebook.com/profile.php?id=100066425480532" target="_blank" rel="noopener">📘 Facebook<br>Jubilee Red Nose</a>
+<a href="https://www.tiktok.com/@jubileerednose" target="_blank" rel="noopener">🎵 TikTok<br>@jubileerednose</a>
+<a href="mailto:jubileerednose@gmail.com">✉️ Email<br>jubileerednose@gmail.com</a>
+</div>
+</main>
+
+<footer>Jubilee Red Nose · Miri, Sarawak · <span data-t="reg"></span> MRI/2014/0461</footer>
+<a class="btn float" href="https://wa.me/601139514711" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+const T={
+en:{h1:"Clown & magic fun for your child's party",intro:"Hi, I'm Clown Jubi! I bring magic, laughter, games and balloons to birthday parties in Miri and Bintulu. You relax, I take care of the fun.",cta:"🎈 Check your date",showH:"What's in the show",priceH:"Party packages",early:"⭐ Early bird: the first 4 Miri bookings each month get RM50 off. A date counts once the deposit is paid. Not for Bintulu.",addons:"➕ Add-ons (ask for price): face painting, bubble show, balloon arch, goodie bags, e-invitation card, highlight video.",bookH:"How to book",formH:"Ask for a quote",fName:"Birthday child's name",fDate:"Party date",fTime:"Start time",fArea:"Area and venue",fKids:"Number of children",fAge:"Ages",fPack:"Package",send:"Send on WhatsApp",privacy:"This page stores nothing. Your answers open in WhatsApp, and you press send yourself.",faqH:"Parents often ask",linkH:"Find us",reg:"Registration",msg:"Hi Jubilee Red Nose! I would like a quote.",
+shows:[["🎩 Magic","Easy-to-follow tricks with the children helping"],["🤡 Clown show","Comedy that shy kids can join gently"],["🎮 Games","Interactive party games"],["🎈 Balloons","A balloon for every child"],["🎂 Cake time","Cake-cutting hosting"]],
+prices:[["Miri · 1 hour","RM500","Clown and magic show, games, balloons, cake-cutting"],["Miri · 2 hours","RM700","Same content, double the time"],["Bintulu · 2 hours","RM1000","Plus RM300 transport"]],
+steps:["Send your date, time, venue, number of children and ages.","I confirm availability and send a quote.","Pay a 50% deposit to lock the date."],
+faq:[["What age is it for?","Best for ages 3 to 10."],["How much space is needed?","A clear corner of a living room, function room or restaurant. Outdoors needs shade."],["Do you post photos of the children?","Only with the parents' permission."]]},
+zh:{h1:"小丑和魔术，让孩子的派对更好玩",intro:"嗨，我是 Clown Jubi！我把魔术、笑声、游戏和气球带到美里和民都鲁的生日会。您放松享受，气氛交给我。",cta:"🎈 查询档期",showH:"表演内容",priceH:"派对配套",early:"⭐ 早鸟优惠：美里每月前 4 个预订减 RM50，付订金后才算。民都鲁不适用。",addons:"➕ 加购（价格另询）：脸部彩绘、泡泡秀、气球拱门、礼物袋、电子邀请卡、精华短片。",bookH:"预订步骤",formH:"索取报价",fName:"寿星名字",fDate:"派对日期",fTime:"开始时间",fArea:"地区和场地",fKids:"孩子人数",fAge:"年龄",fPack:"配套",send:"用 WhatsApp 发送",privacy:"本网页不储存资料。内容会带到 WhatsApp，由您自己按发送。",faqH:"家长常问",linkH:"联络我们",reg:"商业注册号",msg:"您好 Jubilee Red Nose！我想询价。",
+shows:[["🎩 魔术","简单易懂，孩子一起参与"],["🤡 小丑表演","搞笑互动，害羞的孩子也能慢慢加入"],["🎮 游戏","派对互动游戏"],["🎈 气球","每个孩子一个"],["🎂 切蛋糕","主持切蛋糕环节"]],
+prices:[["美里 · 1 小时","RM500","小丑与魔术表演、游戏、气球、切蛋糕主持"],["美里 · 2 小时","RM700","内容相同，时间加倍"],["民都鲁 · 2 小时","RM1000","另加交通费 RM300"]],
+steps:["发来日期、时间、地点、孩子人数和年龄。","我确认档期并发报价。","付 50% 订金锁定日期。"],
+faq:[["适合几岁？","3 至 10 岁最合适。"],["需要多大场地？","客厅、活动室或餐厅里空出一角就可以；户外需要有遮阳。"],["会公开孩子的照片吗？","只在家长同意后。"]]},
+ms:{h1:"Badut dan silap mata untuk parti anak anda",intro:"Hai, saya Clown Jubi! Saya bawa silap mata, gelak tawa, permainan dan belon ke parti hari jadi di Miri dan Bintulu. Anda berehat, saya uruskan keseronokan.",cta:"🎈 Semak tarikh",showH:"Isi persembahan",priceH:"Pakej parti",early:"⭐ Early bird: 4 tempahan pertama di Miri setiap bulan dapat diskaun RM50, dikira selepas deposit dibayar. Tidak termasuk Bintulu.",addons:"➕ Tambahan (tanya harga): lukisan muka, persembahan buih, gerbang belon, beg hadiah, kad jemputan digital, video ringkas.",bookH:"Cara menempah",formH:"Minta sebut harga",fName:"Nama kanak-kanak",fDate:"Tarikh parti",fTime:"Masa mula",fArea:"Kawasan dan tempat",fKids:"Bilangan kanak-kanak",fAge:"Umur",fPack:"Pakej",send:"Hantar melalui WhatsApp",privacy:"Laman ini tidak menyimpan data. Jawapan dibuka dalam WhatsApp dan anda sendiri tekan hantar.",faqH:"Soalan lazim",linkH:"Hubungi kami",reg:"No. pendaftaran",msg:"Hai Jubilee Red Nose! Saya ingin sebut harga.",
+shows:[["🎩 Silap mata","Mudah difahami, kanak-kanak turut membantu"],["🤡 Persembahan badut","Lawak interaktif, mesra untuk anak pemalu"],["🎮 Permainan","Permainan parti interaktif"],["🎈 Belon","Satu belon untuk setiap kanak-kanak"],["🎂 Potong kek","Pengacaraan sesi potong kek"]],
+prices:[["Miri · 1 jam","RM500","Persembahan badut dan silap mata, permainan, belon, potong kek"],["Miri · 2 jam","RM700","Isi sama, masa dua kali ganda"],["Bintulu · 2 jam","RM1000","Tambah pengangkutan RM300"]],
+steps:["Hantar tarikh, masa, tempat, bilangan dan umur kanak-kanak.","Saya sahkan kekosongan dan hantar sebut harga.","Bayar deposit 50% untuk kunci tarikh."],
+faq:[["Sesuai umur berapa?","Paling sesuai 3 hingga 10 tahun."],["Perlu ruang sebesar mana?","Satu sudut kosong di ruang tamu, dewan kecil atau restoran. Di luar perlu teduh."],["Adakah gambar kanak-kanak dimuat naik?","Hanya dengan izin ibu bapa."]]}
+};
+let L='en';
+const $=id=>document.getElementById(id);
+function set(l){
+  L=T[l]?l:'en';const d=T[L];
+  document.documentElement.lang=L==='zh'?'zh-Hans':L;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
+  $('shows').innerHTML=d.shows.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+  $('prices').innerHTML=d.prices.map(p=>`<div class="card"><h3>${p[0]}</h3><div class="price">${p[1]}</div><p>${p[2]}</p></div>`).join('');
+  $('steps').innerHTML=d.steps.map(s=>`<li>${s}</li>`).join('');
+  $('faq').innerHTML=d.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+  document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>set(b.dataset.l));
+$('f').onsubmit=e=>{
+  e.preventDefault();const d=T[L],v=new FormData(e.target);
+  const rows=[['child','fName'],['date','fDate'],['time','fTime'],['area','fArea'],['kids','fKids'],['age','fAge'],['pack','fPack']].map(([k,t])=>`${d[t]}: ${v.get(k)}`);
+  window.open('https://wa.me/601139514711?text='+encodeURIComponent([d.msg,...rows].join('\n')),'_blank','noopener');
+};
+const n=(navigator.language||'').slice(0,2);
+set(new URLSearchParams(location.search).get('lang')||(n==='zh'||n==='ms'?n:'en'));
+</script>
+</body>
+</html>
