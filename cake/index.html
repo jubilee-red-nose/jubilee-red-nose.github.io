@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pie Clown Jubi</title>
+<meta name="claude:search" content="A 60 second party game where the player taps the screen, or swings the phone, to throw cream pies at Jubi, a cartoon clown who dodges behind a circus counter. The end screen shows the score with buttons to challenge a friend, give feedback and ask about a birthday show. In English, Chinese and Malay. Also known as a pie throwing or tap target game.">
+<meta name="description" content="60 seconds, one clown, lots of cream pies. Hit the red nose for 50 points! Free, no login.">
+<meta property="og:title" content="Can you pie Clown Jubi? 🥧🤡">
+<meta property="og:description" content="60 seconds. Hit the red nose for 50 points! Free, no login.">
+<meta property="og:image" content="https://jubilee-red-nose.github.io/cake/jubi.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+SC:wght@500;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a1020;--teal:#0fa3a3;--red:#d3202f;--deep:#8d0f1e;--sun:#ffc927;--cream:#fff6e0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--teal);color:var(--ink);font:500 17px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+h1,h2,.big{font-family:"Lilita One","ZCOOL KuaiLe","Noto Sans SC","PingFang SC",sans-serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}button,input,select{font:inherit;color:inherit;min-height:46px}
+button{cursor:pointer;touch-action:manipulation;border:0}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{border-radius:18px;background:var(--red);color:#fff;font-weight:900;font-size:20px;padding:12px 20px;box-shadow:0 5px 0 var(--deep)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #0003}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;width:min(680px,calc(100% - 24px));max-height:calc(100% - 28px);overflow:auto;background:var(--cream);border-radius:26px;padding:18px 20px 20px;display:grid;gap:12px;box-shadow:0 8px 0 #0003}
+.panel h1{font-size:clamp(32px,8vw,46px)}.panel h2{font-size:30px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row>.go{flex:1 1 170px}
+#hud{position:fixed;inset:12px 14px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+#hud>*{background:var(--cream);border-radius:16px;padding:4px 16px}
+#hud .big{font-size:clamp(26px,5vw,46px)}
+#top{list-style:none;margin:0;padding:8px 14px;font-weight:900;font-size:clamp(14px,1.8vw,20px)}#top:empty{display:none}
+#top li,#rank li{display:flex;gap:8px;align-items:center}#top b,#rank b{margin-left:auto;padding-left:12px}
+i{flex:none;width:14px;height:14px;border-radius:50%}
+#bar{position:fixed;left:12px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px}#bar button{border-radius:14px;background:#ffffffe0;padding:0 16px;font-weight:900}
+a.go{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:46px}
+.wa{background:#12813f;box-shadow:0 5px 0 #0a5428}.small{font-size:15px}.small a{color:inherit}
+#langs{display:flex;gap:6px;justify-content:flex-end}#langs button{min-height:44px;min-width:48px;border-radius:12px;background:#fff;font-weight:900;font-size:15px;padding:0 10px}#langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#over{text-align:center}#best{font-weight:900}#over.wait{pointer-events:none}#pts{font-size:clamp(54px,15vw,84px);color:var(--red)}#said:empty,#warn:empty{display:none}#said{font-weight:900;overflow-wrap:anywhere}
+input,select{width:100%;border:2px solid #3a102044;border-radius:14px;background:#fff;padding:0 12px;font-size:17px}label{flex:1 1 140px;font-weight:900;font-size:15px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" role="img" aria-label="Clown Jubi dodging cream pies behind a circus counter"></canvas>
+
+<section class="panel" id="home">
+  <div id="langs"><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ms">BM</button></div>
+  <h1 data-t="title"></h1>
+  <p data-t="intro"></p>
+  <div class="row"><button class="go" id="bTap" data-t="play"></button><button class="go alt" id="bSwing" data-t="swing"></button></div>
+  <p class="small"><span data-t="privacy"></span> <a href="https://jubilee-red-nose.github.io/" target="_blank" rel="noopener">Jubilee Red Nose, Miri</a></p>
+</section>
+
+<div id="hud" hidden><div class="big" id="sum">0</div><div class="big" id="clock">60</div></div>
+<div id="bar" hidden><button id="quit" data-t="quit"></button><button id="mute"></button></div>
+
+<section class="panel" id="over" hidden>
+  <div><p data-t="yours"></p><div class="big" id="pts">0</div><p id="detail"></p><p id="best"></p></div>
+  <div class="row"><button class="go" id="bAgain" data-t="again"></button><button class="go alt" id="bShare" data-t="share"></button></div>
+  <p id="said" role="status"></p>
+  <div class="row"><a class="go alt" id="aFeed" target="_blank" rel="noopener" data-t="feed"></a><a class="go wa" id="aBook" target="_blank" rel="noopener" data-t="book"></a></div>
+</section>
+
+<section class="panel" id="setup" hidden>
+  <h2 data-t="setH"></h2>
+  <p><b data-t="setSafe"></b> <span data-t="setHow"></span></p>
+  <label><span data-t="power"></span><select id="hard"><option value="kid" data-t="kid"></option><option value="big" data-t="adult"></option></select></label>
+  <p id="warn" role="status"></p>
+  <div class="row"><button class="go" id="bReady" data-t="ready"></button><button class="go alt" id="bBack" data-t="back"></button></div>
+</section>
+
+<script>
+/* ===== 想调手感，就改这里 ===== */
+const SET={
+  time:60,                          // 一回合几秒
+  nose:50,face:30,body:10,          // 砸中红鼻子、脸、身体的分数
+  swing:{kid:[7,22],big:[11,34]},   // [多大力才算甩, 多大力算最大力]，数字越小越敏感
+  turn:28,                          // 手机左右转几度，就瞄到舞台最边
+  rest:600,                         // 挥手机：丢完要等几毫秒才能再丢
+  tap:300                           // 点屏幕：两个蛋糕之间最少隔几毫秒
+};
+/* ===== 网址和号码 ===== */
+const PAGE='https://jubilee-red-nose.github.io/cake/';
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfuuBszEngqcg23iPuK0MCorNnX8qfIUaKO1Jr_wfS0lv50Dg/viewform'; // Google 回馈表单（jubileerednose 账号）
+const WA='601139514711';
+/* ===== 三种语言 ===== */
+const T={
+en:{title:'Pie Clown Jubi!',intro:'Jubi is hiding behind the counter. You have 60 seconds to cover him in cream. The red nose is worth the most!',play:'Play now',swing:'Swing my phone',privacy:'Free, no login. We do not ask for names or photos.',quit:'Stop',on:'Sound on',off:'Sound off',
+  yours:'Your score',again:'Play again',share:'Challenge a friend',feed:'Tell Jubi what you think',book:'Ask about a party',setH:'Get ready to throw',setSafe:'Hold the phone tight and keep clear of people.',setHow:'Point the top of the phone at the screen. Turn to aim, swing forward to throw.',power:'Throwing power',kid:'Child (gentle swing)',adult:'Grown-up',ready:"I'm holding tight",back:'Back',
+  detail:(n,h)=>`${h} hits from ${n} pies`,none:'Not one hit. Jubi wins!',best:b=>`Your best: ${b}`,fresh:'New best score!',opening:'Turning on motion…',noMotion:'Tap me instead!',once:'All set. Press the button once more.',copied:'Copied. Paste it to your friend!',
+  dare:p=>`I got ${p} points throwing pies at Clown Jubi 🥧🤡 Can you beat me?`,ask:'Hi Clown Jubi! I played your pie game and would like to ask about a party.',taunt:["Can't catch me!",'Over here!','Too slow!','Is it tasty?']},
+zh:{title:'甩蛋糕砸 Jubi',intro:'Jubi 躲在台后面。给你 60 秒，把奶油蛋糕砸到他脸上。砸中红鼻子最高分！',play:'马上玩',swing:'挥手机来丢',privacy:'免费，不用登录，不收名字和照片。',quit:'结束',on:'声音：开',off:'声音：关',
+  yours:'你的分数',again:'再玩一次',share:'挑战朋友',feed:'告诉 Jubi 好不好玩',book:'询问生日会',setH:'准备甩蛋糕',setSafe:'先握紧手机，旁边不要站太近。',setHow:'手机顶端指着屏幕，左右转是瞄准，向前挥是丢。',power:'力度',kid:'小朋友（轻轻挥）',adult:'大人',ready:'我拿稳了',back:'返回',
+  detail:(n,h)=>`丢了 ${n} 个蛋糕，中了 ${h} 个`,none:'一个都没中，Jubi 赢了！',best:b=>`你的最高分：${b}`,fresh:'新的最高分！',opening:'正在打开动作感应…',noMotion:'用手指点我！',once:'好了，再按一次。',copied:'复制好了，贴给朋友吧！',
+  dare:p=>`我用蛋糕砸 Clown Jubi，拿了 ${p} 分 🥧🤡 你敢来挑战吗？`,ask:'您好 Clown Jubi！我玩了蛋糕小游戏，想询问生日会。',taunt:['打不到我～','来呀来呀','这里这里！','蛋糕好吃吗？']},
+ms:{title:'Baling Kek ke Jubi!',intro:'Jubi bersembunyi di belakang kaunter. Anda ada 60 saat untuk baling kek krim ke mukanya. Hidung merah paling banyak mata!',play:'Main sekarang',swing:'Hayun telefon',privacy:'Percuma, tanpa log masuk. Kami tidak minta nama atau gambar.',quit:'Tamat',on:'Bunyi: buka',off:'Bunyi: tutup',
+  yours:'Mata anda',again:'Main lagi',share:'Cabar kawan',feed:'Beritahu pendapat anda',book:'Tanya tentang parti',setH:'Sedia untuk baling',setSafe:'Pegang telefon kuat-kuat dan jauhkan diri daripada orang lain.',setHow:'Halakan bahagian atas telefon ke skrin. Pusing untuk sasar, hayun ke depan untuk baling.',power:'Kekuatan',kid:'Kanak-kanak (hayun perlahan)',adult:'Dewasa',ready:'Saya sudah pegang kuat',back:'Kembali',
+  detail:(n,h)=>`${h} kena daripada ${n} kek`,none:'Satu pun tidak kena. Jubi menang!',best:b=>`Mata terbaik: ${b}`,fresh:'Mata terbaik baharu!',opening:'Membuka sensor gerakan…',noMotion:'Tekan saya!',once:'Siap. Tekan butang sekali lagi.',copied:'Sudah disalin. Tampal kepada kawan anda!',
+  dare:p=>`Saya dapat ${p} mata baling kek ke Clown Jubi 🥧🤡 Boleh lawan saya?`,ask:'Hai Clown Jubi! Saya sudah main permainan kek dan ingin bertanya tentang parti.',taunt:['Tak kena!','Sini, sini!','Lambatnya!','Sedap tak?']}
+};
+let L='en';const t_=k=>T[L][k];
+const COL=['#e8458b','#2f6fe0','#e0742a','#7b4fd0','#1f9254','#c42b3a','#0f8c9c','#a3612a'];
+const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),num=(v,d)=>Number.isFinite(v)?v:d;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mem={get(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){}},set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,v)}catch(e){}}};
+const SCENES=['home','over','setup'];
+function show(s){SCENES.forEach(k=>$(k).hidden=k!==s);const p=s==='game';$('hud').hidden=$('bar').hidden=!p}
+
+/* ===== 声音 ===== */
+let ac,quiet=mem.get('pie-quiet')==='1';
+function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function noise(d,f0,f1,v){if(!ac||quiet)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=b;q.type='lowpass';q.frequency.setValueAtTime(f0,t);q.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start()}
+function tone(f0,f1,d,v=.15){if(!ac||quiet)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}
+const SND={fly(){noise(.3,500,2600,.12)},splat(){noise(.28,1900,160,.6)},nose(){noise(.28,1900,160,.6);tone(300,190,.16,.25);setTimeout(()=>tone(420,240,.2,.25),110)},miss(){noise(.2,700,120,.25)},tick(){tone(700,700,.08)},end(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f,.25),i*130))}};
+
+/* ===== 舞台 ===== */
+const cv=$('cv'),g=cv.getContext('2d'),jubi=new Image();jubi.src='jubi.png';
+let W=0,H=0,bg,jh=0,topY=0;
+function size(){
+  const r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+  topY=H*.76;jh=Math.min(H*.86,W*1.15);
+  bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const c=bg.getContext('2d');c.scale(r,r);
+  const s=c.createLinearGradient(0,0,0,topY);s.addColorStop(0,'#0b8f98');s.addColorStop(1,'#37c6b6');c.fillStyle=s;c.fillRect(0,0,W,H);
+  c.fillStyle='#ffffff14';for(let i=0;i<18;i+=2){const a=i*Math.PI/9,R=W+H;c.beginPath();c.moveTo(W/2,topY*.6);c.lineTo(W/2+Math.cos(a)*R,topY*.6+Math.sin(a)*R);c.lineTo(W/2+Math.cos(a+.35)*R,topY*.6+Math.sin(a+.35)*R);c.fill()}
+  const w=Math.max(34,W*.1);
+  for(const m of[1,-1]){c.save();if(m<0){c.translate(W,0);c.scale(-1,1)}
+    const k=c.createLinearGradient(0,0,w,0);for(let i=0;i<=6;i++)k.addColorStop(i/6,i%2?'#8d0f1e':'#dc2a3a');c.fillStyle=k;
+    c.beginPath();c.moveTo(0,0);c.lineTo(w*1.7,0);c.quadraticCurveTo(w*1.35,H*.38,w*.55,H*.5);c.quadraticCurveTo(w*1.1,H*.62,w*.95,H);c.lineTo(0,H);c.fill();
+    c.fillStyle='#ffc927';c.beginPath();c.roundRect(0,H*.485,w*.66,H*.03,8);c.fill();c.restore()}
+  const n=Math.max(7,Math.round(W/95)),u=W/n,v=Math.min(54,H*.075);
+  for(let i=0;i<n;i++){c.fillStyle=i%2?'#fff6e0':'#d3202f';c.beginPath();c.moveTo(i*u,0);c.lineTo(i*u+u,0);c.lineTo(i*u+u,v);c.arc(i*u+u/2,v,u/2,0,Math.PI);c.fill()}
+  c.fillStyle='#0002';c.fillRect(0,0,W,8);
+}
+function counter(){
+  const k=g.createLinearGradient(0,topY,0,H);k.addColorStop(0,'#ffd23f');k.addColorStop(1,'#f0a51c');g.fillStyle=k;g.fillRect(0,topY,W,H-topY);
+  g.fillStyle='#d3202f';const s=Math.max(54,W/16);for(let y=0,i=0;y<H-topY+s;y+=s*.62,i++)for(let x=(i%2)*s/2;x<W+s;x+=s){g.beginPath();g.arc(x,topY+s*.75+y,s*.15,0,7);g.fill()}
+  g.fillStyle='#8d0f1e';g.fillRect(0,topY+12,W,8);g.fillStyle='#fff6e0';g.fillRect(0,topY-6,W,20)
+}
+function blob(c,r,seed){c.beginPath();for(let i=0;i<=90;i++){const a=i/90*Math.PI*2,k=r*(.84+.1*Math.sin(a*6+seed)+.06*Math.sin(a*4+seed*2));c.lineTo(Math.cos(a)*k,Math.sin(a)*k*.92)}c.closePath()}
+function splat(s,r,al){g.save();g.globalAlpha=al;g.fillStyle='#e9cfae';g.translate(2,r*.08);blob(g,r,s.q);g.fill();g.translate(-2,-r*.08);g.fillStyle='#fffaf0';blob(g,r,s.q);g.fill();
+  for(let i=0;i<5;i++){const a=s.q+i*1.3,d=r*(1.05+.14*(i%3));g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,r*.09,0,7);g.fill()}
+  g.fillStyle=s.c;for(let i=0;i<3;i++){g.beginPath();g.ellipse(Math.cos(s.q*3+i*2)*r*.3,Math.sin(s.q*3+i*2)*r*.3,r*.15,r*.09,i,0,7);g.fill()}g.restore()}
+function pie(x,y,r,a){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#b9bfc9';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.fillStyle='#d98c3a';g.beginPath();g.arc(0,0,r*.9,0,7);g.fill();g.fillStyle='#fffaf0';blob(g,r*.86,1);g.fill();g.strokeStyle='#f0d9bd';g.lineWidth=r*.09;g.beginPath();g.arc(0,0,r*.42,.4,5);g.stroke();g.fillStyle='#d3202f';g.beginPath();g.arc(0,0,r*.2,0,7);g.fill();g.restore()}
+
+let J,pies,wall,front,onJ,pops,P,left=0,playing=false,mode='idle',shake=0;
+const IMG=716/800,CX=285/716,NOSE=292/800,UP=600/800,LOW=110/800; // 鼻子在图里的位置、站起来和蹲下时台面遮到哪里
+function fresh(){J={x:.5,to:.5,d:0,dt:0,next:1,stun:0,safe:0,run:0,hit:0,say:'',st:0};pies=[];wall=[];front=[];onJ=[];pops=[];P=new Map}
+const jy=()=>topY-(UP+(LOW-UP)*J.d)*jh;      // Jubi 图的最上面
+const noseUp=()=>topY-(UP-NOSE)*jh;
+function player(id,name,col){let p=P.get(id);if(!p){p={name:name||'玩家',col:col||COL[P.size%8],pts:0,n:0,hit:0};P.set(id,p)}else if(name){p.name=name;p.col=col||p.col}return p}
+// x：-1 到 1，p：0 到 1 的力度
+function toss(id,x,p,from){
+  let tx=W*(.5+cl(x,-1,1)*.45),ty=noseUp()+(.55-p)*.9*jh;
+  if(Math.abs(tx-J.x*W)<jh*.28)tx+=(J.x*W-tx)*.4;   // 帮一点点忙
+  if(p>.38&&p<.75)ty+=(noseUp()-ty)*.6;
+  launch(id,tx,ty,from,.62-.16*p);
+}
+function launch(id,tx,ty,from,dur=.5){
+  const o=P.get(id);if(!o||pies.length>70)return;if(playing)o.n++;
+  pies.push({id,tx,ty,x0:from??tx+(tx-W/2)*.25,t:0,dur,c:o.col,a:rnd(0,6)});SND.fly()
+}
+function land(b){
+  const r=jh*.09,y0=jy(),dx=(b.tx-J.x*W)/jh,dy=(b.ty-y0)/jh-NOSE,d=Math.hypot(dx,dy),o=P.get(b.id),s={q:rnd(0,6),c:b.c,t:0};
+  let z='miss',pts=0;
+  if(b.ty<topY-4){if(d<.085)z='nose';else if(Math.hypot(dx,dy+.03)<.27)z='face';else if(Math.abs(dx)<.23&&dy>.1)z='body'}
+  if(z==='miss'){(b.ty>=topY-4?front:wall).push({...s,x:b.tx,y:b.ty});if(wall.length>40)wall.shift();if(front.length>30)front.shift();SND.miss();
+    if(Math.abs(dx)>.3&&J.st<=0&&playing){J.say=t_('taunt')[Math.random()*4|0];J.st=1.1}}
+  else{
+    pts=SET[z];onJ.push({...s,x:dx,y:dy+NOSE});if(onJ.length>26)onJ.shift();
+    J.hit=1;if(J.safe<=0){J.stun=.45;J.safe=1.5;J.next=0;J.run=1}if(J.stun){J.d=Math.min(J.d,.35);J.dt=0}J.say='';J.st=0;if(!calm)shake=z==='nose'?12:6;
+    z==='nose'?SND.nose():SND.splat();pops.push({x:b.tx,y:b.ty-jh*.1,t:0,s:'+'+pts,big:z==='nose',c:b.c});
+    if(playing){o.pts+=pts;o.hit++;score()}
+  }
+  return z
+}
+function score(){const t=P.get('me')?.pts||0;$('sum').textContent=t;return t}
+function step(dt){
+  const hard=playing?1-left/SET.time:0;
+  J.stun=Math.max(0,J.stun-dt);J.safe-=dt;J.hit=Math.max(0,J.hit-dt*1.6);J.st-=dt;J.next-=dt;
+  if(J.next<=0&&!J.stun){ // 换地方，或者蹲下去
+    J.next=rnd(.9,1.9)-hard*.5;const m=cl(jh*.33/W,.16,.27);J.to=rnd(m,1-m);if(J.run)J.to=J.x<.5?rnd(.55,1-m):rnd(m,.45);J.dt=playing&&J.d<.1&&Math.random()<(J.run?.55:.3+hard*.2)?1:0;J.run=0;if(J.dt)J.next=rnd(.45,.85)
+  }
+  if(!J.stun){const v=(.28+hard*.4)*dt;J.x+=cl(J.to-J.x,-v,v);J.d+=cl(J.dt-J.d,-dt*4,dt*4)}
+  for(const b of pies){b.t+=dt/b.dur;if(b.t>=1)land(b)}pies=pies.filter(b=>b.t<1);
+  for(const L of[wall,front,onJ]){for(const s of L){s.t+=dt;s.y+=L===onJ?dt*.012:dt*jh*.014}}
+  wall=wall.filter(s=>s.t<5);front=front.filter(s=>s.t<5);onJ=onJ.filter(s=>s.t<9||!playing&&mode!=='idle');
+  for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1);shake=Math.max(0,shake-dt*50);
+  if(playing){const b=Math.ceil(left);left-=dt;const a=Math.ceil(left);if(a!==b){$('clock').textContent=Math.max(0,a);if(a<=5&&a>0)SND.tick()}if(left<=0)finish()}
+}
+function draw(now){
+  g.save();g.clearRect(0,0,W,H);if(shake)g.translate(rnd(-shake,shake),rnd(-shake,shake));
+  g.drawImage(bg,0,0,W,H);
+  for(const s of wall){g.save();g.translate(s.x,s.y);splat(s,jh*.085,cl(5-s.t,0,1));g.restore()}
+  if(jubi.complete&&jubi.naturalWidth){
+    g.save();g.beginPath();g.rect(-20,-20,W+40,topY+20);g.clip();
+    g.translate(J.x*W,topY);g.rotate(calm?0:Math.sin(now/35)*J.hit*.07+Math.sin(now/320)*.025);const q=1-J.hit*.06;g.scale(2-q,q);g.translate(0,jy()-topY);
+    g.drawImage(jubi,-CX*IMG*jh,0,IMG*jh,jh);
+    for(const s of onJ){g.save();g.translate(s.x*jh,s.y*jh);splat(s,jh*.12*cl(s.t*12+.4,0,1),playing?cl(9-s.t,0,1):1);g.restore()}
+    g.restore();
+    if(J.st>0&&J.d<.5){const f=Math.max(17,jh*.05);g.font=`900 ${f}px "Noto Sans SC",sans-serif`;const w=g.measureText(J.say).width+f*1.4,x=cl(J.x*W-jh*.3-w/2,w/2+8,W-w/2-8),y=Math.max(H*.15,jy()+jh*.02);g.fillStyle='#fff';g.beginPath();g.roundRect(x-w/2,y-f,w,f*2,f*.8);g.fill();g.fillStyle='#3a1020';g.textAlign='center';g.textBaseline='middle';g.fillText(J.say,x,y)}
+  }
+  counter();
+  for(const s of front){g.save();g.translate(s.x,s.y);splat(s,jh*.085,cl(5-s.t,0,1));g.restore()}
+  if(playing&&mode==='swing'&&MO.on){const x=W*(.5+MO.x*.45),y=topY+38;g.fillStyle='#d3202f';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(x,y-18);g.lineTo(x+14,y+8);g.lineTo(x-14,y+8);g.closePath();g.stroke();g.fill();}
+  for(const b of pies){const t=b.t,y=H*1.08+(b.ty-H*1.08)*t-Math.sin(t*Math.PI)*H*.16;pie(b.x0+(b.tx-b.x0)*t,y,jh*(.19-.11*t),b.a+(calm?0:t*7))}
+  for(const p of pops){g.globalAlpha=cl(2-p.t*2,0,1);g.font=`${jh*(p.big?.16:.1)}px "Lilita One","ZCOOL KuaiLe","Noto Sans SC",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=10;g.lineJoin='round';g.strokeStyle='#fff';g.fillStyle=p.c;const y=p.y-p.t*jh*.14;g.strokeText(p.s,p.x,y);g.fillText(p.s,p.x,y)}
+  g.restore()
+}
+let was=0;
+function loop(now){const dt=Math.min(.05,(now-was)/1000||0);was=now;step(dt);draw(now);requestAnimationFrame(loop)}
+let lock,lastTap=0;
+function begin(){wake();fresh();player('me','','#d3202f');left=SET.time;playing=true;$('clock').textContent=SET.time;score();show('game');try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch(e){}}
+function finish(){if(!playing)return;playing=false;lock?.release?.();SND.end();const o=P.get('me'),t=score(),b=Number(mem.get('pie-best'))||0;
+  if(t>b)mem.set('pie-best',t);
+  $('pts').textContent=t;$('detail').textContent=t?t_('detail')(o.n,o.hit):t_('none');$('best').textContent=t>b?t_('fresh'):b?t_('best')(b):'';$('said').textContent='';show('over');
+  $('over').classList.add('wait');setTimeout(()=>$('over').classList.remove('wait'),900)} // 还在狂点时，不要误按到按钮
+cv.onpointerdown=e=>{if(!playing)return;const t=performance.now();if(t-lastTap<SET.tap)return;lastTap=t;wake();launch('me',e.clientX,e.clientY)};
+
+/* ===== 手机动作：转是瞄准，挥是丢 ===== */
+const MO={on:false,x:0,mid:null,hist:[],g:[0,0,0],sw:null,last:0,cb:null,
+  orient(e){if(e.alpha==null||e.beta==null)return;const r=Math.PI/180,a=e.alpha*r,b=e.beta*r,c=e.gamma*r,S=Math.sin,C=Math.cos;
+    // 手机顶端的方向加背面的方向：平拿、直拿都准
+    const vx=-C(b)*S(a)-(C(a)*S(c)+S(a)*S(b)*C(c)),vy=C(b)*C(a)-(S(a)*S(c)-C(a)*S(b)*C(c)),yaw=Math.atan2(vx,vy)/r;
+    if(Math.hypot(vx,vy)<.25)return;if(MO.mid==null)MO.mid=yaw;MO.yaw=yaw;
+    MO.x=cl(((yaw-MO.mid+540)%360-180)/SET.turn,-1,1);const t=performance.now();MO.hist.push([t,MO.x]);while(MO.hist.length>2&&MO.hist[0][0]<t-400)MO.hist.shift();MO.aim?.(MO.x)},
+  motion(e){const t=performance.now();let a=e.acceleration,v;
+    if(a&&a.x!=null)v=[a.x,a.y,a.z];else{const q=e.accelerationIncludingGravity;if(!q||q.x==null)return;const k=[q.x,q.y,q.z];if(!MO.on)MO.g=k;v=k.map((n,i)=>{MO.g[i]+=(n-MO.g[i])*.08;return n-MO.g[i]})}
+    MO.on=true;const m=Math.hypot(...v),[lo,hi]=SET.swing[$('hard').value];
+    if(!MO.sw){if(m>lo&&t-MO.last>SET.rest){const h=MO.hist.filter(k=>k[0]<t-120).pop();MO.sw={t,peak:m,x:h?h[1]:MO.x}}}
+    else{MO.sw.peak=Math.max(MO.sw.peak,m);if(m<lo*.6||t-MO.sw.t>230){const s=MO.sw;MO.sw=null;MO.last=t;MO.cb?.(s.x,cl((s.peak-lo)/(hi-lo),0,1))}}},
+  async ask(){if(MO.on)return true;
+    try{const p=window.claude?.use&&await Promise.race([claude.use('permissions'),new Promise(r=>setTimeout(r,2500))]);if(p){await p.request(['motion'])}}catch(e){}
+    for(const D of[window.DeviceMotionEvent,window.DeviceOrientationEvent])if(D?.requestPermission)try{await D.requestPermission()}catch(e){}
+    for(let i=0;i<12&&!MO.on;i++)await new Promise(r=>setTimeout(r,100));return MO.on}
+};
+addEventListener('deviceorientation',MO.orient);addEventListener('devicemotion',MO.motion);
+
+/* ===== 按钮 ===== */
+function home(){mode='home';playing=false;fresh();MO.cb=null;show('home')}
+function setup(){mode='home';$('warn').textContent='';show('setup')}
+function lang(l){L=T[l]?l:'en';document.documentElement.lang=L==='zh'?'zh-Hans':L;document.title=t_('title');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t_(e.dataset.t));
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('mute').textContent=t_(quiet?'off':'on');$('aBook').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t_('ask'))}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{mem.set('pie-lang',b.dataset.l);lang(b.dataset.l)});
+$('mute').onclick=()=>{quiet=!quiet;mem.set('pie-quiet',quiet?'1':'0');$('mute').textContent=t_(quiet?'off':'on')};
+$('bTap').onclick=()=>{mode='tap';MO.cb=null;begin()};
+$('bSwing').hidden=!matchMedia('(pointer:coarse)').matches;$('bSwing').onclick=setup;
+$('bReady').onclick=async()=>{wake();mem.set('pie-hard',$('hard').value);const b=$('bReady');b.disabled=true;$('warn').textContent=t_('opening');const ok=await MO.ask();b.disabled=false;if($('setup').hidden)return;
+  MO.mid=null;mode='swing';MO.cb=(x,p)=>{if(playing)toss('me',x,p)};begin();if(!ok){J.say=t_('noMotion');J.st=2.5}};
+$('bBack').onclick=home;$('quit').onclick=finish;$('bAgain').onclick=()=>{MO.mid=null;begin()};
+$('bShare').onclick=async()=>{const text=t_('dare')($('pts').textContent);
+  if(navigator.share)try{return await navigator.share({text,url:PAGE})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+PAGE);$('said').textContent=t_('copied')}catch(e){$('said').textContent=text+' '+PAGE}};
+$('aFeed').href=FORM;
+$('hard').value=mem.get('pie-hard')==='big'?'big':'kid';
+const want=new URLSearchParams(location.search).get('lang')||mem.get('pie-lang')||(navigator.language||'').slice(0,2);
+addEventListener('resize',size);size();home();lang(want);
+/* Claude 里允许动作感应后，页面会重开一次，回到刚才那一步 */
+const back=(()=>{try{return sessionStorage.getItem('pie-back')}catch(e){}})();if(back){mem.set('pie-back','',1);setup();$('warn').textContent=t_('once')}
+addEventListener('pagehide',()=>{if(!$('setup').hidden)mem.set('pie-back','1',1)});
+requestAnimationFrame(loop);
+</script></body></html>
